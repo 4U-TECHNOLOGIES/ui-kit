@@ -78,12 +78,12 @@
 <ng-template #brand let-light="light" let-compact="compact">
   <div class="brand" [class.light]="light" [class.compact]="compact">
     <img [src]="light ? 'assets/logo-white.png' : 'assets/logo.png'" alt="" />
-    <span>SC Storage</span>
+    <span>4U Technologies</span>
   </div>
 </ng-template>
 
 <ng-template #legal>
-  <footer class="legal">© {{ year }} SC Storage · <a href="#" (click)="$event.preventDefault()">Confidentialité</a> · <a href="#" (click)="$event.preventDefault()">Conditions</a></footer>
+  <footer class="legal">© {{ year }} 4U Technologies · <a href="#" (click)="$event.preventDefault()">Confidentialité</a> · <a href="#" (click)="$event.preventDefault()">Conditions</a></footer>
 </ng-template>
 
 <!-- ═══ Formulaires ═══ -->
@@ -233,7 +233,7 @@
             <div class="ch-head">
               <ex-provider-icon provider="google" class="big" />
               <h1>Choisissez un compte</h1>
-              <p>pour continuer vers <strong>SC Storage</strong></p>
+              <p>pour continuer vers <strong>4U Technologies</strong></p>
             </div>
             <ul class="acc-list">
               @for (a of accounts; track a.mail) {
@@ -246,7 +246,7 @@
               }
               <li><button type="button"><span class="ava ghost"><mat-icon>person_add</mat-icon></span><span class="grow"><strong>Utiliser un autre compte</strong></span></button></li>
             </ul>
-            <p class="fineprint">Pour continuer, Google partagera votre nom, votre adresse e-mail et votre photo de profil avec SC Storage.</p>
+            <p class="fineprint">Pour continuer, Google partagera votre nom, votre adresse e-mail et votre photo de profil avec 4U Technologies.</p>
           </div>
         }
 

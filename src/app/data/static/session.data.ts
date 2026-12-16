@@ -28,8 +28,8 @@ export const CURRENT_USER: StaticUser = {
 
 export const ORGANISATION = {
   _id: 'org-001',
-  nom: 'SC Storage',
-  sigle: 'SCS',
+  nom: '4U Technologies',
+  sigle: '4U',
   ville: 'Abidjan',
   pays: "Côte d'Ivoire",
 };

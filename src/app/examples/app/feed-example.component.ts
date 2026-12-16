@@ -126,7 +126,7 @@ export class FeedExampleComponent {
         media: [{ kind: 'album', title: 'Journée d’intégration', slides: photos.slice(0, 7).map((p, i) => ({ url: p.url, title: p.name.replace('.jpg', ''), caption: `Photo ${i + 1} sur 7` })) }] },
       { id: 'p11', author: NADIA, at: 'il y a 4 j', likes: 13, comments: [],
         text: 'Épisode 12 du podcast interne : comment le support a divisé par deux le temps de réponse.',
-        media: [{ kind: 'podcast', tracks: wav.map((w, i) => ({ title: i ? 'Bonus — questions de l’équipe' : 'Épisode 12 — Le support en première ligne', artist: 'Podcast SC Storage', icon: 'podcasts', src: w.url!, blob: w.blob })) }] },
+        media: [{ kind: 'podcast', tracks: wav.map((w, i) => ({ title: i ? 'Bonus — questions de l’équipe' : 'Épisode 12 — Le support en première ligne', artist: 'Podcast 4U Technologies', icon: 'podcasts', src: w.url!, blob: w.blob })) }] },
     ]);
   }
 
@@ -153,8 +153,8 @@ export class FeedExampleComponent {
     files.filter((f) => f.kind === 'pdf').forEach((d) => media.push({ kind: 'document', item: d }));
     const others = files.filter((f) => !['image', 'video', 'audio', 'pdf'].includes(f.kind));
     if (others.length) media.push({ kind: 'files', items: others });
-    if (this.pendingPlace()) media.push({ kind: 'place', name: 'Siège SC Storage', address: 'Immeuble Alpha 2000, Plateau, Abidjan', center: [5.3223, -4.0187],
-      markers: [{ id: 'hq', lat: 5.3223, lng: -4.0187, title: 'Siège SC Storage', icon: 'business', tone: 'primary' }] });
+    if (this.pendingPlace()) media.push({ kind: 'place', name: 'Siège 4U Technologies', address: 'Immeuble Alpha 2000, Plateau, Abidjan', center: [5.3223, -4.0187],
+      markers: [{ id: 'hq', lat: 5.3223, lng: -4.0187, title: 'Siège 4U Technologies', icon: 'business', tone: 'primary' }] });
 
     this.posts.update((l) => [{ id: 'p' + Date.now(), author: ME, at: 'À l’instant', text, likes: 0, comments: [], media }, ...l]);
     this.pending.set([]);

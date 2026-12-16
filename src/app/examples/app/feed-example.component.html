@@ -5,7 +5,7 @@
         <div class="cover"></div>
         <span class="ava big" [style.background]="me.color">{{ initials(me.name) }}</span>
         <strong>{{ me.name }}</strong>
-        <small>{{ me.role }} · SC Storage</small>
+        <small>{{ me.role }} · 4U Technologies</small>
         <div class="stats"><div><b>42</b><span>publications</span></div><div><b>318</b><span>abonnés</span></div><div><b>27</b><span>équipes</span></div></div>
       </section>
       <nav class="card menu">
@@ -29,7 +29,7 @@
               </span>
             }
             @if (pendingPlace()) {
-              <span class="pj"><mat-icon class="pin">place</mat-icon><span class="pj-txt"><strong>Siège SC Storage</strong><small>Plateau, Abidjan</small></span>
+              <span class="pj"><mat-icon class="pin">place</mat-icon><span class="pj-txt"><strong>Siège 4U Technologies</strong><small>Plateau, Abidjan</small></span>
                 <button type="button" (click)="pendingPlace.set(false)" aria-label="Retirer le lieu"><mat-icon>close</mat-icon></button></span>
             }
           </div>

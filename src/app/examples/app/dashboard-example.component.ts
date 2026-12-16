@@ -25,7 +25,7 @@ type Period = '7j' | '30j' | '12m';
         <div class="titles">
           <span class="eyebrow">Vendredi 17 octobre 2026</span>
           <h1>Tableau de bord</h1>
-          <p>Activité commerciale et encaissements de SC Storage.</p>
+          <p>Activité commerciale et encaissements de 4U Technologies.</p>
         </div>
         <div class="actions">
           <mat-button-toggle-group class="period" [value]="period()" (change)="period.set($event.value)" hideSingleSelectionIndicator aria-label="Période">

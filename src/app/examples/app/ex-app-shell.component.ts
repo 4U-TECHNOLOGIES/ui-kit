@@ -74,9 +74,9 @@ const EX_NOTIFICATIONS: AppNotification[] = [
       <mat-sidenav #sidenav class="kit-sidenav" [mode]="isMobile() ? 'over' : 'side'" [opened]="!isMobile()">
         <div class="sidenav-inner">
           <div class="sidenav-header">
-            <img src="assets/logo.png" class="brand-logo" alt="SC Storage" />
+            <img src="assets/logo.png" class="brand-logo" alt="4U Technologies" />
             <div class="header-text">
-              <span class="app-title">SC Storage</span>
+              <span class="app-title">4U Technologies</span>
               <span class="app-subtitle">Espace de travail</span>
             </div>
             @if (isMobile()) {

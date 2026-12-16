@@ -159,7 +159,7 @@ export class SettingsExampleComponent {
   readonly secret = signal('sk_demo_51Nf3a9QeLx2Tb8Rk0pYv');
   readonly skillSuggestions = ['Logistique', 'Facturation', 'Formation', 'Support', 'Achats', 'Comptabilité'];
   password = '';
-  profile = { first: CURRENT_USER.prenoms, last: CURRENT_USER.nom, mail: CURRENT_USER.mail, phone: CURRENT_USER.phone, bio: 'Administrateur de l’espace SC Storage.', skills: ['Logistique', 'Formation'] };
+  profile = { first: CURRENT_USER.prenoms, last: CURRENT_USER.nom, mail: CURRENT_USER.mail, phone: CURRENT_USER.phone, bio: 'Administrateur de l’espace 4U Technologies.', skills: ['Logistique', 'Formation'] };
   security = [
     { label: 'Vérification en deux étapes', sub: 'Code SMS à chaque nouvelle connexion', on: true },
     { label: 'Connexion avec Google', sub: 'jean.kouassi@gmail.com', on: true },

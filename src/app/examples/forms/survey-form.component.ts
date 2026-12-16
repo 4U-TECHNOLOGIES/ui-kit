@@ -20,7 +20,7 @@ type Q =
     <ex-back-link />
     <div class="survey">
       <header class="top">
-        <a routerLink="/examples/app/modules" class="brand"><img src="assets/logo.png" alt="" />SC Storage</a>
+        <a routerLink="/examples/app/modules" class="brand"><img src="assets/logo.png" alt="" />4U Technologies</a>
         <div class="bar" role="progressbar" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="progress()"></span></div>
         <span class="count">{{ min(i() + 1, questions.length) }} / {{ questions.length }}</span>
       </header>
@@ -135,7 +135,7 @@ type Q =
 })
 export class SurveyFormComponent {
   readonly questions: Q[] = [
-    { id: 'nps', kind: 'nps', title: 'Recommanderiez-vous SC Storage à un collègue ?', hint: 'De 0 (pas du tout) à 10 (sans hésiter).' },
+    { id: 'nps', kind: 'nps', title: 'Recommanderiez-vous 4U Technologies à un collègue ?', hint: 'De 0 (pas du tout) à 10 (sans hésiter).' },
     { id: 'use', kind: 'single', title: 'À quelle fréquence utilisez-vous l’application ?', options: [
       { label: 'Plusieurs fois par jour', icon: 'bolt' }, { label: 'Tous les jours', icon: 'today' }, { label: 'Chaque semaine', icon: 'date_range' }, { label: 'Rarement', icon: 'hourglass_empty' }] },
     { id: 'rate', kind: 'rating', title: 'Comment évaluez-vous ces aspects ?', hint: 'Une étoile = très insatisfait, cinq = très satisfait.', items: ['Rapidité', 'Facilité d’utilisation', 'Application mobile', 'Support client'] },
