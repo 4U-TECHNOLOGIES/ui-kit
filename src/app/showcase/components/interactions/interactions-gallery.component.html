@@ -164,4 +164,51 @@
       </table>
     </kit-demo>
   </kit-section>
+
+  <!-- ═══════════════════════ CHARGEMENT PROGRESSIF ═══════════════════════ -->
+  <kit-section id="infinite" title="Chargement progressif" source="[appInfiniteScroll] (shared/components/interaction)"
+    description="Une sentinelle en fin de liste déclenche le chargement de la page suivante dès qu'elle approche de l'écran (IntersectionObserver, marge d'anticipation réglable). Désactivée pendant un chargement et une fois toutes les données reçues." [cols]="2">
+    <kit-demo label="Fil de notifications" hint="faites défiler la liste" [code]="code.infinite">
+      <div class="inf-list">
+        @for (n of feed(); track n) {
+          <div class="inf-item"><span class="inf-ava">{{ n }}</span><div><strong>Événement n° {{ n }}</strong><small>Balise {{ 4000 + n * 7 }} · il y a {{ n * 3 }} min</small></div></div>
+        }
+        <div appInfiniteScroll [disabled]="feedLoading() || feed().length >= feedMax" (reached)="loadMore()"></div>
+        @if (feedLoading()) { <div class="inf-foot"><mat-spinner diameter="20" />Chargement…</div> }
+        @else if (feed().length >= feedMax) { <div class="inf-foot">Fin de la liste · {{ feedMax }} éléments</div> }
+      </div>
+    </kit-demo>
+    <kit-demo label="Bonnes pratiques">
+      <ul class="sc-list plain">
+        <li>Garder un indicateur de chargement et un message de fin de liste.</li>
+        <li>Paginer côté serveur (curseur ou page) ; ne jamais recharger toute la liste.</li>
+        <li>Conserver un bouton « Charger plus » si la page a un pied de page utile.</li>
+      </ul>
+    </kit-demo>
+  </kit-section>
+
+  <!-- ═══════════════════════ EMOJI ═══════════════════════ -->
+  <kit-section id="emoji" title="Sélecteur d'emoji" source="app-emoji-picker (shared/components/interaction)"
+    description="Catégories en onglets, recherche par mot-clé en français (« colis », « bravo »), emojis récents mémorisés. À ouvrir dans un menu ou un popover depuis le bouton 😊 d'un composeur." [cols]="2">
+    <kit-demo label="Dans un composeur" [code]="code.emoji">
+      <div class="emoji-compose">
+        <input [value]="message()" (input)="message.set($any($event.target).value)" aria-label="Message" />
+        <button mat-icon-button [matMenuTriggerFor]="emojiMenu" aria-label="Insérer un emoji"><mat-icon>sentiment_satisfied</mat-icon></button>
+        <mat-menu #emojiMenu="matMenu" class="emoji-menu"><app-emoji-picker (picked)="message.set(message() + $event)" (click)="$event.stopPropagation()" /></mat-menu>
+      </div>
+    </kit-demo>
+    <kit-demo label="Panneau seul"><app-emoji-picker (picked)="message.set(message() + $event)" /></kit-demo>
+  </kit-section>
+
+  <!-- ═══════════════════════ COMPTE À REBOURS ═══════════════════════ -->
+  <kit-section id="countdown" title="Compte à rebours" source="app-countdown (shared/components/feedback)"
+    description="Temps restant jusqu'à une échéance : blocs jours / heures / minutes / secondes ou forme compacte « 01:15 ». Ton d'alerte sous un seuil (warnBelow) et évènement finished à zéro." [cols]="2">
+    <kit-demo label="Échéance de facture" [code]="code.countdown"><app-countdown [to]="deadline()" /></kit-demo>
+    <kit-demo label="Renvoi d'un code">
+      <div class="otp-resend">
+        @if (otpReady()) { <button mat-stroked-button (click)="resend()"><mat-icon>refresh</mat-icon>Renvoyer le code</button> }
+        @else { <span>Renvoyer le code dans <app-countdown [to]="otpAt()" compact [warnBelow]="10" (finished)="otpReady.set(true)" /></span> }
+      </div>
+    </kit-demo>
+  </kit-section>
 </kit-doc-page>

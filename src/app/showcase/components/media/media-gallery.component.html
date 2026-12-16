@@ -222,4 +222,15 @@
       @if (banner()) { <img class="banner-result" [src]="banner()" alt="Bannière recadrée" /> }
     </kit-demo>
   </kit-section>
+
+  <!-- ═══════════════════════ AVANT / APRÈS ═══════════════════════ -->
+  <kit-section id="compare" title="Comparateur avant / après" source="app-compare-slider (shared/components/media)"
+    description="Deux images superposées et une poignée à faire glisser (souris, doigt ou flèches du clavier) : état d'un site avant et après intervention, retouche d'une photo, nouvelle maquette." [cols]="2">
+    <kit-demo label="Photos terrain" [code]="code.compare">
+      <app-compare-slider [before]="gallery[1].url" [after]="gallery[4].url" beforeLabel="Avant travaux" afterLabel="Après travaux" />
+    </kit-demo>
+    <kit-demo label="Format carré">
+      <app-compare-slider [before]="gallery[6].url" [after]="gallery[9].url" ratio="1 / 1" />
+    </kit-demo>
+  </kit-section>
 </kit-doc-page>

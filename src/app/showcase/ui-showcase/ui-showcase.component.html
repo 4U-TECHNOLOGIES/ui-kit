@@ -5,9 +5,9 @@
   <!-- ═══════════════ OVERVIEW ═══════════════ -->
   <section id="overview" class="overview">
     <div class="stat-row">
-      <a class="stat" routerLink="/pages"><mat-icon>view_quilt</mat-icon><b>{{ totalPages() }}</b><span>pages statiques</span></a>
-      <a class="stat" routerLink="/pages"><mat-icon>layers</mat-icon><b>{{ totalVariants() }}</b><span>variantes d'état</span></a>
-      <a class="stat" routerLink="/pages"><mat-icon>apps</mat-icon><b>{{ groups.length }}</b><span>modules</span></a>
+      <a class="stat" routerLink="/showcases"><mat-icon>view_quilt</mat-icon><b>{{ totalPages() }}</b><span>pages statiques</span></a>
+      <a class="stat" routerLink="/showcases"><mat-icon>layers</mat-icon><b>{{ totalVariants() }}</b><span>variantes d'état</span></a>
+      <a class="stat" routerLink="/showcases"><mat-icon>apps</mat-icon><b>{{ groups.length }}</b><span>modules</span></a>
       <a class="stat" routerLink="/components"><mat-icon>widgets</mat-icon><b>{{ categories.length }}</b><span>catégories de composants</span></a>
     </div>
     <div class="quick-grid">
@@ -140,8 +140,8 @@
       }
       <a class="cat-card" routerLink="/layouts"><div class="cat-icon"><mat-icon>view_compact</mat-icon></div>
         <div class="cat-text"><strong>Layouts</strong><span>Shell applicatif, shell de module, authentification, pages publiques, catalogue.</span></div></a>
-      <a class="cat-card" routerLink="/pages"><div class="cat-icon"><mat-icon>view_quilt</mat-icon></div>
-        <div class="cat-text"><strong>Pages</strong><span>Toutes les pages statiques de l'application, par module, avec leurs variantes.</span></div></a>
+      <a class="cat-card" routerLink="/showcases"><div class="cat-icon"><mat-icon>view_quilt</mat-icon></div>
+        <div class="cat-text"><strong>Showcases</strong><span>Écrans d’exemple : applications, harnais, authentification, formulaires, contenu.</span></div></a>
     </div>
   </kit-section>
 
@@ -149,7 +149,7 @@
   <kit-section id="modules" title="Pages par module" description="Nombre de pages statiques disponibles dans chaque module.">
     <div class="module-grid">
       @for (g of groups; track g.id) {
-        <a class="module" routerLink="/pages" [fragment]="g.id"><mat-icon>{{ g.icon }}</mat-icon><span>{{ g.label }}</span><b>{{ g.pages.length }}</b></a>
+        <a class="module" routerLink="/showcases" [fragment]="g.id"><mat-icon>{{ g.icon }}</mat-icon><span>{{ g.label }}</span><b>{{ g.pages.length }}</b></a>
       }
     </div>
   </kit-section>

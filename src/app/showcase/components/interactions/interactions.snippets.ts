@@ -61,4 +61,16 @@ menu: ContextMenuItem[] = [
 ];
 
 <div [appContextMenu]="menu" (contextMenuOpen)="select(file)">…</div>`,
+  infinite: `
+@for (n of items(); track n.id) { <app-row [item]="n" /> }
+<div appInfiniteScroll [disabled]="loading() || done()" (reached)="loadMore()"></div>
+@if (loading()) { <mat-spinner diameter="20" /> }`,
+  emoji: `
+<button mat-icon-button [matMenuTriggerFor]="emojis"><mat-icon>sentiment_satisfied</mat-icon></button>
+<mat-menu #emojis="matMenu">
+  <app-emoji-picker (picked)="text.set(text() + $event)" (click)="$event.stopPropagation()" />
+</mat-menu>`,
+  countdown: `
+<app-countdown [to]="facture.echeance" [warnBelow]="3600" (finished)="marquerEnRetard()" />
+<app-countdown [to]="resendAt" compact (finished)="canResend.set(true)" />`,
 };

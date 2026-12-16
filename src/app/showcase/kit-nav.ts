@@ -46,5 +46,5 @@ export const SHOWCASE_SECTIONS: KitNavItem[] = [
   { label: 'Agenda', path: '/components/planning', fragment: 'agenda', icon: 'calendar_month' },
   { label: 'Maps', path: '/components/maps', icon: 'map' },
   { label: 'Layouts', path: '/layouts', icon: 'dashboard_customize' },
-  { label: 'Pages', path: '/pages', icon: 'view_quilt' },
+  { label: 'Showcases', path: '/showcases', icon: 'devices' },
 ];

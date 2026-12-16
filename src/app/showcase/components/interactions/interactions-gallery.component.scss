@@ -59,3 +59,14 @@
   td { padding: 9px var(--space-3); border-top: 1px solid color-mix(in srgb, var(--border-color) 55%, transparent); }
   tr[tabindex] { outline: none; cursor: context-menu; &:hover td, &:focus-visible td { background: var(--hover-bg); } }
   code { font: 12px 'Space Mono', ui-monospace, monospace; } }
+
+// ─── Chargement progressif / emoji / compte à rebours ─────────
+.inf-list { height: 300px; overflow: auto; border-radius: var(--radius-md); background: var(--hover-bg); padding: var(--space-2); }
+.inf-item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2); border-radius: var(--radius-md); background: var(--card-bg); margin-bottom: var(--space-2);
+  strong { display: block; font-size: 13px; } small { color: var(--text-muted); font-size: 12px; } }
+.inf-ava { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-color-light); color: var(--primary-color); font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.inf-foot { display: flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-3); color: var(--text-muted); font-size: 13px; }
+.sc-list.plain li { display: list-item; margin-left: var(--space-4); }
+.emoji-compose { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-1) 0 var(--space-3); height: 44px; border-radius: 22px; background: var(--hover-bg);
+  input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; color: var(--text-primary); } }
+.otp-resend { display: flex; align-items: center; min-height: 40px; color: var(--text-secondary); }

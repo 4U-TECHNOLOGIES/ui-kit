@@ -33,6 +33,7 @@
   <mat-sidenav-content>
 
     <mat-toolbar class="shell-toolbar">
+      <a mat-icon-button routerLink="/showcases" matTooltip="Retour aux showcases" aria-label="Retour aux showcases"><mat-icon>arrow_back</mat-icon></a>
       <button mat-icon-button (click)="drawerLeftInside.toggle()">
         <mat-icon>{{ drawerLeftInside.opened ? 'menu_open' : 'menu' }}</mat-icon>
       </button>

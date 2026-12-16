@@ -142,6 +142,7 @@ const EX_NOTIFICATIONS: AppNotification[] = [
 
       <mat-sidenav-content class="kit-main">
         <mat-toolbar class="kit-toolbar">
+          <a mat-icon-button routerLink="/showcases" matTooltip="Retour aux showcases" aria-label="Retour aux showcases"><mat-icon>arrow_back</mat-icon></a>
           <button mat-icon-button (click)="sidenav.toggle()" [attr.aria-label]="sidenav.opened ? 'Masquer le menu' : 'Afficher le menu'">
             <mat-icon>{{ sidenav.opened ? 'menu_open' : 'menu' }}</mat-icon>
           </button>

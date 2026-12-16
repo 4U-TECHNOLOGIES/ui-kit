@@ -1,3 +1,4 @@
+import { ExBackLinkComponent } from '../ex-back-link.component';
 import { Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -40,7 +41,7 @@ const VARIANTS: Record<string, { layout: AuthLayout; screen: AuthScreen; sso?: S
 @Component({
   selector: 'app-auth-example',
   standalone: true,
-  imports: [NgTemplateOutlet, FormsModule, RouterLink, MaterialModule, OtpInputComponent, PasswordFieldComponent, ProviderIconComponent],
+  imports: [ExBackLinkComponent, NgTemplateOutlet, FormsModule, RouterLink, MaterialModule, OtpInputComponent, PasswordFieldComponent, ProviderIconComponent],
   templateUrl: './auth-example.component.html',
   styleUrls: ['./auth-example.component.scss'],
 })

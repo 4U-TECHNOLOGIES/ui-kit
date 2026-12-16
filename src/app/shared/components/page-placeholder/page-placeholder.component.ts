@@ -13,7 +13,7 @@ import { MatIconModule } from '@angular/material/icon';
       <div class="ph-icon"><mat-icon>construction</mat-icon></div>
       <h3>{{ title }}</h3>
       <p>Cette page est en cours de conversion vers sa version statique.</p>
-      <a mat-stroked-button routerLink="/pages"><mat-icon>view_quilt</mat-icon> Galerie des pages</a>
+      <a mat-stroked-button routerLink="/showcases"><mat-icon>view_quilt</mat-icon> Showcases</a>
     </div>
   `,
   styles: [`
