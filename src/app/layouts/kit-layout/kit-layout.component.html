@@ -66,37 +66,20 @@
 
         <div class="menu-section">
           <button type="button" class="section-header clickable" (click)="pagesOpen.set(!pagesOpen())">
-            <mat-icon class="section-icon">view_quilt</mat-icon>
-            <span class="section-title">Pages</span>
+            <mat-icon class="section-icon">devices</mat-icon>
+            <span class="section-title">Showcases</span>
             <span class="spacer"></span>
             <mat-icon class="chevron" [class.open]="pagesOpen()">expand_more</mat-icon>
           </button>
           @if (pagesOpen() || search()) {
             <div class="section-items">
-              <a class="menu-item" routerLink="/pages" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-                <mat-icon class="item-icon">grid_view</mat-icon>
-                <span class="item-label">Toutes les pages</span>
-              </a>
-              @for (g of groups; track g.id) {
-                @if (groupVisible(g)) {
-                  <button type="button" class="menu-item group-toggle" (click)="toggleGroup(g.id)">
+              @for (g of showcaseGroups; track g.id) {
+                @if (matches(g.label)) {
+                  <a class="menu-item" routerLink="/showcases" [fragment]="g.id">
                     <mat-icon class="item-icon">{{ g.icon }}</mat-icon>
                     <span class="item-label">{{ g.label }}</span>
-                    <span class="count">{{ g.pages.length }}</span>
-                    <mat-icon class="chevron small" [class.open]="isOpen(g.id)">expand_more</mat-icon>
-                  </button>
-                  @if (isOpen(g.id)) {
-                    <div class="sub-items">
-                      @for (p of g.pages; track p.path) {
-                        @if (matches(p.label) || matches(g.label)) {
-                          <a class="menu-item sub" [routerLink]="p.path" [title]="p.label">
-                            <span class="dot"></span>
-                            <span class="item-label">{{ p.label }}</span>
-                          </a>
-                        }
-                      }
-                    </div>
-                  }
+                    <span class="count">{{ g.count }}</span>
+                  </a>
                 }
               }
             </div>

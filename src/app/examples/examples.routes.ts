@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 /**
- * /examples/** — écrans d'exemple autonomes (hors layout du catalogue), présentés en iframe dans /showcases.
+ * /examples/** — écrans d'exemple autonomes (hors layout du catalogue), ouverts dans un nouvel onglet depuis /showcases.
  * Données statiques uniquement.
  */
 export default [

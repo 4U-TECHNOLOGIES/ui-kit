@@ -4,3 +4,6 @@ export * from './stat-counter.component';
 export * from './qr-code.component';
 export * from './text-diff.component';
 export * from './audit-log.component';
+export * from './heatmap.component';
+export * from './funnel.component';
+export * from './activity-calendar.component';

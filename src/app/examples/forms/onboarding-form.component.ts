@@ -1,3 +1,4 @@
+import { ExBackLinkComponent } from '../ex-back-link.component';
 import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -11,7 +12,7 @@ import { EX_MODULES } from '../../data/static/examples.data';
 @Component({
   selector: 'app-onboarding-form',
   standalone: true,
-  imports: [ResultComponent, FormsModule, RouterLink, MaterialModule, ColorPickerComponent, TagInputComponent],
+  imports: [ExBackLinkComponent, ResultComponent, FormsModule, RouterLink, MaterialModule, ColorPickerComponent, TagInputComponent],
   templateUrl: './onboarding-form.component.html',
   styleUrls: ['./onboarding-form.component.scss'],
 })

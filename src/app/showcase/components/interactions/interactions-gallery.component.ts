@@ -4,8 +4,9 @@ import { MaterialModule } from '../../../shared/material.module';
 import { DOC_COMPONENTS, TocItem } from '../../shared/doc.components';
 import {
   AppNotification, CommandPaletteService, ContextMenuDirective, ContextMenuItem, KbdComponent, NotificationCenterComponent,
-  PopoverDirective, ShortcutService, TourService, TourStep,
+  PopoverDirective, ShortcutService, TourService, TourStep, InfiniteScrollDirective, EmojiPickerComponent,
 } from '../../../shared/components/interaction';
+import { CountdownComponent } from '../../../shared/components/feedback';
 import { DEMO_CLIENTS, DemoClient, STATUT_COLOR } from '../../../data/static/showcase.data';
 import { INTERACTION_SNIPPETS } from './interactions.snippets';
 
@@ -13,7 +14,7 @@ import { INTERACTION_SNIPPETS } from './interactions.snippets';
 @Component({
   selector: 'app-interactions-gallery',
   standalone: true,
-  imports: [MaterialModule, ...DOC_COMPONENTS, KbdComponent, PopoverDirective, ContextMenuDirective, NotificationCenterComponent],
+  imports: [MaterialModule, ...DOC_COMPONENTS, KbdComponent, PopoverDirective, ContextMenuDirective, NotificationCenterComponent, InfiniteScrollDirective, EmojiPickerComponent, CountdownComponent],
   templateUrl: './interactions-gallery.component.html',
   styleUrls: ['./interactions-gallery.component.scss'],
 })
@@ -28,7 +29,27 @@ export class InteractionsGalleryComponent {
   readonly toc: TocItem[] = [
     { id: 'palette', label: 'Palette ⌘K' }, { id: 'shortcuts', label: 'Raccourcis clavier' }, { id: 'popover', label: 'Popover' },
     { id: 'tour', label: 'Visite guidée' }, { id: 'notifications', label: 'Notifications' }, { id: 'context-menu', label: 'Menu contextuel' },
+    { id: 'infinite', label: 'Chargement progressif' }, { id: 'emoji', label: 'Sélecteur d’emoji' }, { id: 'countdown', label: 'Compte à rebours' },
   ];
+
+  // ── Chargement progressif ────────────────────────
+  feed = signal(Array.from({ length: 12 }, (_, i) => i + 1));
+  feedLoading = signal(false);
+  readonly feedMax = 60;
+  loadMore(): void {
+    if (this.feedLoading() || this.feed().length >= this.feedMax) return;
+    this.feedLoading.set(true);
+    setTimeout(() => { this.feed.update((f) => [...f, ...Array.from({ length: 12 }, (_, i) => f.length + i + 1)]); this.feedLoading.set(false); }, 700);
+  }
+
+  // ── Emoji ────────────────────────────────────────────
+  message = signal('Livraison confirmée ');
+
+  // ── Compte à rebours ─────────────────────────────────
+  deadline = signal(Date.now() + ((2 * 24 + 5) * 3600 + 42 * 60) * 1000);
+  otpAt = signal(Date.now() + 75 * 1000);
+  otpReady = signal(false);
+  resend(): void { this.otpReady.set(false); this.otpAt.set(Date.now() + 75 * 1000); }
 
   // ── Palette ──────────────────────────────────────────
   lastCommand = signal<string | null>(null);

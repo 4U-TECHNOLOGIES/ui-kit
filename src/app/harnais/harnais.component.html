@@ -23,6 +23,7 @@
   <!-- ── Fil de conversation ── -->
   <mat-sidenav-content class="center">
     <header class="topbar">
+      <a mat-icon-button class="icon-btn" routerLink="/showcases" fragment="harnais" matTooltip="Retour aux showcases"><mat-icon>arrow_back</mat-icon></a>
       @if (!leftOpen()) {
         <button mat-icon-button class="icon-btn" matTooltip="Afficher l'historique" (click)="leftOpen.set(true)"><mat-icon>menu</mat-icon></button>
         <button mat-icon-button class="icon-btn" matTooltip="Nouvelle conversation (⌘K)" (click)="newConversation()"><mat-icon>rate_review</mat-icon></button>
@@ -47,7 +48,6 @@
         <mat-icon>{{ theme.mode() === 'light' ? 'dark_mode' : 'light_mode' }}</mat-icon>
       </button>
       <app-theme-picker />
-      <a mat-icon-button class="icon-btn" routerLink="/ui-showcase" matTooltip="Retour au catalogue UI Kit"><mat-icon>widgets</mat-icon></a>
     </header>
 
     @if (messages().length) {

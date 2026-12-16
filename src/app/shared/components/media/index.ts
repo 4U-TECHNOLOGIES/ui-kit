@@ -9,3 +9,4 @@ export * from './image-cropper.component';
 export * from './masonry-grid.component';
 export * from './image-gallery.component';
 export * from './video-gallery.component';
+export * from './compare-slider.component';

@@ -15,6 +15,7 @@ import { PaginatorComponent } from '../../../shared/components/paginator/paginat
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { FilterDropdownComponent, FilterOption } from '../../../shared/components/filter-dropdown/filter-dropdown.component';
 import { ViewModeToggleComponent, ViewMode } from '../../../shared/components/view-mode-toggle/view-mode-toggle.component';
+import { ActivityCalendarComponent, ActivityDay, FunnelComponent, HeatmapComponent } from '../../../shared/components/data';
 import { DataAdvancedComponent } from './data-advanced.component';
 import { CA_MENSUEL_2025, CA_MENSUEL_2026, DEMO_CLIENTS, DemoClient, MOIS, STATUT_COLOR, TIMELINE_EVENTS } from '../../../data/static/showcase.data';
 
@@ -29,13 +30,35 @@ const PALETTE = ['#10b981', '#8b5cf6', '#06b6d4', '#4f46e5', '#f59e0b', '#ef4444
   imports: [
     DecimalPipe, DatePipe, FormsModule, MaterialModule, BaseChartDirective, ...DOC_COMPONENTS,
     StatusBadgeComponent, EmptyStateComponent, PaginatorComponent, SkeletonComponent, FilterDropdownComponent, ViewModeToggleComponent,
-    DataAdvancedComponent,
+    DataAdvancedComponent, HeatmapComponent, FunnelComponent, ActivityCalendarComponent,
   ],
   templateUrl: './data-gallery.component.html',
   styleUrls: ['./data-gallery.component.scss'],
 })
 export class DataGalleryComponent implements AfterViewInit {
   private snackBar = inject(MatSnackBar);
+
+  // ── Visualisations analytiques ─────────────────────────
+  readonly analyticsCode = {
+    heatmap: `<app-heatmap [rows]="['Lun', 'Mar', …]" [cols]="['7 h', '8 h', …]" [values]="commandes" unit="commandes" />`,
+    funnel: `<app-funnel [steps]="[{ label: 'Visiteurs', value: 48200 }, …, { label: 'Contrats signés', value: 412 }]" />`,
+    calendar: `<app-activity-calendar [days]="[{ date, value }, …]" unit="intervention(s)" />  <!-- jours consécutifs, à partir d'un lundi -->`,
+  };
+  readonly heatRows = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  readonly heatCols = Array.from({ length: 14 }, (_, i) => `${i + 7} h`);
+  readonly heat = this.heatRows.map((_, d) => this.heatCols.map((_, i) => {
+    const h = i + 7, peak = Math.exp(-((h - 10) ** 2) / 6) + Math.exp(-((h - 15) ** 2) / 5) * 0.8;
+    return Math.round((peak * (d > 4 ? 0.35 : 1) + ((d * 31 + i * 17) % 10) / 40) * 100);
+  }));
+  readonly funnel = [
+    { label: 'Visiteurs', value: 48200 }, { label: 'Demandes de démo', value: 3120 }, { label: 'Démos réalisées', value: 1480 },
+    { label: 'Devis envoyés', value: 920 }, { label: 'Contrats signés', value: 412 },
+  ];
+  readonly activity: ActivityDay[] = Array.from({ length: 52 * 7 }, (_, i) => {
+    const date = new Date(2025, 9, 20 + i), d = i % 7, w = Math.floor(i / 7);
+    const v = (i * 37) % 11 === 0 ? 0 : Math.round((d > 4 ? 0.15 : 0.6 + (w / 52) * 0.3) * (((i * 53) % 100) / 100) * 40);
+    return { date, value: v };
+  });
 
   readonly toc: TocItem[] = [
     { id: 'table', label: 'Table' }, { id: 'table-states', label: 'États de table' }, { id: 'data-table', label: 'Data table (Material)' },
@@ -44,6 +67,7 @@ export class DataGalleryComponent implements AfterViewInit {
     { id: 'stats', label: 'Statistics cards' }, { id: 'charts', label: 'Graphiques' }, { id: 'empty', label: 'Empty state' },
     { id: 'advanced-table', label: 'Table avancée' }, { id: 'description-list', label: 'Liste descriptive' }, { id: 'counters', label: 'Compteurs' },
     { id: 'diff', label: 'Diff' }, { id: 'audit', label: 'Audit log' }, { id: 'qr', label: 'QR / code-barres' },
+    { id: 'analytics', label: 'Heatmap et entonnoir' }, { id: 'activity-calendar', label: 'Calendrier d’activité' },
   ];
 
   readonly statutColor = STATUT_COLOR;

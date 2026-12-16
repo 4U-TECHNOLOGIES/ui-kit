@@ -1,3 +1,4 @@
+import { ExBackLinkComponent } from '../ex-back-link.component';
 import { Component, HostListener, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -14,8 +15,9 @@ type Q =
 @Component({
   selector: 'app-survey-form',
   standalone: true,
-  imports: [FormsModule, RouterLink, MaterialModule, RatingComponent],
+  imports: [ExBackLinkComponent, FormsModule, RouterLink, MaterialModule, RatingComponent],
   template: `
+    <ex-back-link />
     <div class="survey">
       <header class="top">
         <a routerLink="/examples/app/modules" class="brand"><img src="assets/logo.png" alt="" />SC Storage</a>

@@ -37,6 +37,6 @@ export class LayoutsGalleryComponent {
       links: [{ label: 'Galerie Feedback', path: '/components/feedback' }, { label: 'Formulaire en modale', path: '/components/forms' }] },
     { id: 'kit', title: 'Catalogue (UI Kit)', icon: 'widgets', wire: 'kit', file: 'layouts/kit-layout/kit-layout.component.*',
       description: 'Layout de ce catalogue : sidebar arborescente recherchable (Showcase, Components, Layouts, Pages), barre supérieure, contenu documentaire.',
-      links: [{ label: 'UI Showcase', path: '/ui-showcase' }, { label: 'Pages', path: '/pages' }] },
+      links: [{ label: 'UI Showcase', path: '/ui-showcase' }, { label: 'Showcases', path: '/showcases' }] },
   ];
 }

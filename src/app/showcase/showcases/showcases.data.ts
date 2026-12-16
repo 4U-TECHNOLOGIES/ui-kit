@@ -1,6 +1,6 @@
 /**
  * Registre des showcases (/showcases) : chaque entrée est un écran autonome du kit,
- * présenté en iframe dans un cadre d'appareil (ordinateur, tablette, téléphone).
+ * ouvert dans un nouvel onglet depuis /showcases (sans cadre d'appareil).
  */
 export type DeviceKind = 'desktop' | 'tablet' | 'phone';
 
@@ -20,21 +20,25 @@ export interface Showcase {
 export interface ShowcaseGroup { id: string; label: string; icon: string; description: string; }
 
 export const SHOWCASE_GROUPS: ShowcaseGroup[] = [
-  { id: 'modules', label: 'Modules', icon: 'apps', description: 'Les sous-modules du kit, tels qu’ils s’affichent dans l’application.' },
+  { id: 'apps', label: 'Applications', icon: 'space_dashboard', description: 'Écrans d’application qui assemblent les composants : shell, tableau de bord, listes, détail, messagerie, fichiers, planning, paramètres.' },
+  { id: 'harnais', label: 'Harnais', icon: 'auto_awesome', description: 'L’assistant IA du kit : accueil, conversation avec réflexion, outils et panneau d’artefacts.' },
   { id: 'auth', label: 'Authentification', icon: 'lock', description: 'Connexion, inscription, récupération et vérification, sous plusieurs dispositions de formulaire.' },
   { id: 'forms', label: 'Formulaires', icon: 'dynamic_form', description: 'Formulaires complets : contact, commande, assistant, questionnaire, réservation, candidature.' },
   { id: 'content', label: 'Contenu éditorial', icon: 'auto_stories', description: 'Typographie de lecture et discussions : blog, article, documentation, fil d’équipe avec commentaires.' },
-  { id: 'layouts', label: 'Dispositions d’application', icon: 'space_dashboard', description: 'Gabarits complets : navigation, modules, listes de données, détail, tableaux de bord.' },
 ];
 
 export const SHOWCASES: Showcase[] = [
   // ─── Modules ────────────────────────────────────────────────
-  { id: 'main', group: 'modules', label: 'Main', icon: 'space_dashboard', path: '/main', tags: ['shell', 'rail', 'drawer'],
+  { id: 'main', group: 'apps', label: 'Main', icon: 'space_dashboard', path: '/main', tags: ['shell', 'rail', 'drawer'],
     description: 'Shell applicatif : rail de modules, barre d’outils, drawer droit (compte, notifications).' },
-  { id: 'harnais', group: 'modules', label: 'Harnais · accueil', icon: 'auto_awesome', path: '/harnais', tags: ['IA', 'chat'],
+  { id: 'harnais', group: 'harnais', label: 'Harnais · accueil', icon: 'auto_awesome', path: '/harnais', tags: ['IA', 'chat'],
     description: 'Assistant conversationnel : salutation, saisie centrée et suggestions.' },
-  { id: 'harnais-conversation', group: 'modules', label: 'Harnais · conversation', icon: 'forum', path: '/harnais/c-sidecar', tags: ['IA', 'artefact'],
+  { id: 'harnais-conversation', group: 'harnais', label: 'Harnais · conversation', icon: 'forum', path: '/harnais/c-sidecar', tags: ['IA', 'artefact'],
     description: 'Fil complet avec réflexion, outils, code et panneau d’artefacts.' },
+  { id: 'harnais-document', group: 'harnais', label: 'Harnais · document', icon: 'description', path: '/harnais/c-palette', tags: ['IA', 'document'],
+    description: 'Réponse longue rendue en document dans le panneau d’artefacts.' },
+  { id: 'harnais-code', group: 'harnais', label: 'Harnais · code court', icon: 'code', path: '/harnais/c-csv', tags: ['IA', 'code'],
+    description: 'Réponse avec un court bloc de code et son explication.' },
 
   // ─── Authentification ───────────────────────────────────────
   { id: 'auth-centered', group: 'auth', label: 'Connexion · centrée', icon: 'login', path: '/examples/auth/centered', tags: ['carte', 'fond dégradé'],
@@ -85,33 +89,33 @@ export const SHOWCASES: Showcase[] = [
     description: 'Tous types de médias : photos, album, vidéo, YouTube, note vocale, podcast, PDF, pièces jointes, lien, lieu, sondage ; pièces jointes depuis l’ordinateur ou le sélecteur de fichiers.' },
 
   // ─── Dispositions d'application ─────────────────────────────
-  { id: 'app-dashboard', group: 'layouts', label: 'Tableau de bord', icon: 'dashboard', path: '/examples/app/dashboard', tags: ['sidenav', 'KPI', 'graphiques'],
+  { id: 'app-dashboard', group: 'apps', label: 'Tableau de bord', icon: 'dashboard', path: '/examples/app/dashboard', tags: ['sidenav', 'KPI', 'graphiques'],
     description: 'Sidenav du catalogue, alerte, indicateurs animés et tendances, graphiques, classement, objectifs, table de suivi.' },
-  { id: 'app-list', group: 'layouts', label: 'Liste de données', icon: 'table_rows', path: '/examples/app/clients', tags: ['table', 'filtres', 'pagination'],
+  { id: 'app-list', group: 'apps', label: 'Liste de données', icon: 'table_rows', path: '/examples/app/clients', tags: ['table', 'filtres', 'pagination'],
     description: 'Onglets de statut, filtres déroulants, table avancée (colonnes, densité, sélection et actions groupées, export, ligne dépliable) ou cartes paginées.' },
-  { id: 'app-detail', group: 'layouts', label: 'Fiche détail', icon: 'article', path: '/examples/app/clients/c-104', tags: ['onglets', 'KPI', 'timeline'],
+  { id: 'app-detail', group: 'apps', label: 'Fiche détail', icon: 'article', path: '/examples/app/clients/c-104', tags: ['onglets', 'KPI', 'timeline'],
     description: 'En-tête d’entité, indicateurs, onglets (aperçu, factures, historique d’audit, notes) et colonne latérale (contact copiable, informations).' },
-  { id: 'app-inbox', group: 'layouts', label: 'Maître / détail', icon: 'mark_email_unread', path: '/examples/app/inbox', tags: ['split', 'messagerie'],
+  { id: 'app-inbox', group: 'apps', label: 'Maître / détail', icon: 'mark_email_unread', path: '/examples/app/inbox', tags: ['split', 'messagerie'],
     description: 'Dossiers, liste avec menu contextuel, lecture et réponse ; raccourcis J / K / E / S ; une seule colonne à la fois sur mobile.' },
-  { id: 'app-catalog', group: 'layouts', label: 'Catalogue en grille', icon: 'grid_view', path: '/examples/app/catalog', tags: ['cartes', 'facettes'],
+  { id: 'app-catalog', group: 'apps', label: 'Catalogue en grille', icon: 'grid_view', path: '/examples/app/catalog', tags: ['cartes', 'facettes'],
     description: 'Facettes (catégories, prix avec histogramme, note, stock), filtres actifs en puces, grille produits notée, panier relié au tunnel de commande.' },
-  { id: 'app-kanban', group: 'layouts', label: 'Tableau kanban', icon: 'view_kanban', path: '/examples/app/board', tags: ['kanban', 'gantt', 'calendrier'],
+  { id: 'app-kanban', group: 'apps', label: 'Tableau kanban', icon: 'view_kanban', path: '/examples/app/board', tags: ['kanban', 'gantt', 'calendrier'],
     description: 'Un projet en quatre vues : kanban, chronologie (Gantt), calendrier et liste par responsable.' },
-  { id: 'app-modules', group: 'layouts', label: 'Lanceur de modules', icon: 'apps', path: '/examples/app/modules', tags: ['accueil', 'tuiles'],
+  { id: 'app-modules', group: 'apps', label: 'Lanceur de modules', icon: 'apps', path: '/examples/app/modules', tags: ['accueil', 'tuiles'],
     description: 'Accueil : recherche, raccourcis, chiffres du jour, tuiles de modules, récents et activité.' },
-  { id: 'app-files', group: 'layouts', label: 'Gestionnaire de fichiers', icon: 'folder_open', path: '/examples/app/files', tags: ['grille / liste', 'aperçu', 'sélecteur en modale'],
+  { id: 'app-files', group: 'apps', label: 'Gestionnaire de fichiers', icon: 'folder_open', path: '/examples/app/files', tags: ['grille / liste', 'aperçu', 'sélecteur en modale'],
     description: 'Emplacements, jauge de stockage, navigation par dossiers, sélection multiple, glisser-déposer, menu contextuel, détails, aperçu plein écran et sélecteur de fichiers en modale.' },
-  { id: 'app-files-columns', group: 'layouts', label: 'Fichiers en colonnes', icon: 'view_week', path: '/examples/app/files/columns', tags: ['Finder', 'aperçu', 'clavier'],
+  { id: 'app-files-columns', group: 'apps', label: 'Fichiers en colonnes', icon: 'view_week', path: '/examples/app/files/columns', tags: ['Finder', 'aperçu', 'clavier'],
     description: 'Autre disposition du gestionnaire : une colonne par niveau de dossier, panneau d’aperçu (image, vidéo, audio, PDF, texte), navigation au clavier et barre d’état.' },
-  { id: 'app-monitoring', group: 'layouts', label: 'Supervision', icon: 'monitor_heart', path: '/examples/app/monitoring', tags: ['temps réel', 'incidents', 'journaux'],
+  { id: 'app-monitoring', group: 'apps', label: 'Supervision', icon: 'monitor_heart', path: '/examples/app/monitoring', tags: ['temps réel', 'incidents', 'journaux'],
     description: 'Console de monitoring : santé globale, services et disponibilité 90 jours, serveurs, métriques en direct, flotte GPS, incidents, alertes et journaux.' },
-  { id: 'app-chat', group: 'layouts', label: 'Messagerie instantanée', icon: 'chat', path: '/examples/app/chat', tags: ['plein écran', 'temps réel', 'pièces jointes'],
+  { id: 'app-chat', group: 'apps', label: 'Messagerie instantanée', icon: 'chat', path: '/examples/app/chat', tags: ['plein écran', 'temps réel', 'pièces jointes'],
     description: 'Conversations, groupes et canaux ; bulles groupées, réponses, réactions, photos, fichiers, notes vocales, accusés de lecture, « en train d’écrire » ; panneau de détails.' },
-  { id: 'app-chat-panel', group: 'layouts', label: 'Messagerie en panneau latéral', icon: 'right_panel_open', path: '/examples/app/dashboard?chat=c-aya', tags: ['sidenav droite', 'accessible partout'],
+  { id: 'app-chat-panel', group: 'apps', label: 'Messagerie en panneau latéral', icon: 'right_panel_open', path: '/examples/app/dashboard?chat=c-aya', tags: ['sidenav droite', 'accessible partout'],
     description: 'La même messagerie dans une sidenav droite ouverte depuis la barre d’outils de n’importe quel écran : liste, conversation, passage en plein écran.' },
-  { id: 'app-file-picker', group: 'layouts', label: 'Sélecteur de fichiers (modale)', icon: 'file_open', path: '/examples/app/files?picker=1', tags: ['modale', 'sélection multiple', 'import'],
+  { id: 'app-file-picker', group: 'apps', label: 'Sélecteur de fichiers (modale)', icon: 'file_open', path: '/examples/app/files?picker=1', tags: ['modale', 'sélection multiple', 'import'],
     description: 'Emplacements, grille ou liste, cases à cocher, Maj + clic, filtre de types, import depuis l’ordinateur et récapitulatif de la sélection.' },
-  { id: 'app-settings', group: 'layouts', label: 'Paramètres', icon: 'settings', path: '/examples/app/settings', tags: ['sous-navigation', 'formulaires'],
+  { id: 'app-settings', group: 'apps', label: 'Paramètres', icon: 'settings', path: '/examples/app/settings', tags: ['sous-navigation', 'formulaires'],
     description: 'Sous-navigation, réglages « libellé / contrôle », mot de passe, clés d’API, thème réel, zone sensible confirmée.' },
 ];
 

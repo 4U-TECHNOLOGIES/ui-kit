@@ -430,4 +430,15 @@
   </kit-section>
 
   <app-data-advanced />
+
+  <!-- ═══════════════════════ VISUALISATIONS ANALYTIQUES ═══════════════════════ -->
+  <kit-section id="analytics" title="Heatmap et entonnoir" source="app-heatmap · app-funnel (shared/components/data)"
+    description="Visualisations sans bibliothèque de graphiques, aux couleurs du thème : carte de chaleur lignes × colonnes et entonnoir de conversion (largeurs en racine carrée)." [cols]="2">
+    <kit-demo label="Commandes par heure" [code]="analyticsCode.heatmap"><app-heatmap [rows]="heatRows" [cols]="heatCols" [values]="heat" unit="commandes" /></kit-demo>
+    <kit-demo label="Tunnel de conversion" [code]="analyticsCode.funnel"><app-funnel [steps]="funnel" /></kit-demo>
+  </kit-section>
+  <kit-section id="activity-calendar" title="Calendrier d'activité" source="app-activity-calendar (shared/components/data)"
+    description="Une case par jour sur 52 semaines, 5 niveaux d'intensité, info-bulle par jour ; défile horizontalement sur petit écran.">
+    <kit-demo label="Interventions sur 12 mois" [code]="analyticsCode.calendar"><app-activity-calendar [days]="activity" unit="intervention(s)" /></kit-demo>
+  </kit-section>
 </kit-doc-page>

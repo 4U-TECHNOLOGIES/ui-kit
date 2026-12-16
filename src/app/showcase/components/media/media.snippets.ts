@@ -94,4 +94,7 @@ videos: VideoItem[] = [
     <article class="carte">{{ note.titre }} …</article>
   </ng-template>
 </app-masonry-grid>`,
+  compare: `
+<app-compare-slider [before]="site.photoAvant" [after]="site.photoApres"
+  beforeLabel="Avant travaux" afterLabel="Après travaux" ratio="16 / 9" />`,
 };

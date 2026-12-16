@@ -4,3 +4,5 @@ export * from './popover.directive';
 export * from './context-menu.directive';
 export * from './tour.service';
 export * from './notification-center.component';
+export * from './infinite-scroll.directive';
+export * from './emoji-picker.component';

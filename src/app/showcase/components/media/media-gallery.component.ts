@@ -5,7 +5,7 @@ import { MaterialModule } from '../../../shared/material.module';
 import { DOC_COMPONENTS, TocItem } from '../../shared/doc.components';
 import {
   AudioPlayerComponent, AudioTrack, CarouselComponent, CarouselSlide, FileViewerService, GalleryImage, ImageCropperComponent, ImageGalleryComponent,
-  MasonryGridComponent, MEDIA_ICON, VideoGalleryComponent, VideoItem,
+  MasonryGridComponent, CompareSliderComponent, MEDIA_ICON, VideoGalleryComponent, VideoItem,
   PdfViewerComponent, VideoPlayerComponent, VideoTrack, ViewerFile, YoutubePlayerComponent, mediaKind, youtubeId,
 } from '../../../shared/components/media';
 import { buildSampleImageSet, buildSampleImages, buildSamplePdf, buildSampleWav, formatBytes, recordSampleVideo } from '../../../data/static/media.data';
@@ -18,7 +18,7 @@ import { MEDIA_SNIPPETS } from './media.snippets';
   imports: [
     FormsModule, MaterialModule, ...DOC_COMPONENTS,
     VideoPlayerComponent, YoutubePlayerComponent, AudioPlayerComponent, PdfViewerComponent, CarouselComponent, ImageCropperComponent,
-    ImageGalleryComponent, VideoGalleryComponent, MasonryGridComponent,
+    ImageGalleryComponent, VideoGalleryComponent, MasonryGridComponent, CompareSliderComponent,
   ],
   templateUrl: './media-gallery.component.html',
   styleUrls: ['./media-gallery.component.scss'],
@@ -34,7 +34,7 @@ export class MediaGalleryComponent implements OnDestroy {
     { id: 'video', label: 'Lecteur vidéo' }, { id: 'youtube', label: 'YouTube' }, { id: 'audio', label: 'Lecteur audio' },
     { id: 'pdf', label: 'Lecteur PDF' }, { id: 'viewer', label: 'Visionneuse' }, { id: 'carousel', label: 'Carrousel' },
     { id: 'image-gallery', label: 'Galerie d’images' }, { id: 'video-gallery', label: 'Galerie vidéo' }, { id: 'masonry', label: 'Masonry' },
-    { id: 'cropper', label: 'Recadrage' },
+    { id: 'cropper', label: 'Recadrage' }, { id: 'compare', label: 'Avant / après' },
   ];
 
   // ── Galerie d'images ─────────────────────────────────
